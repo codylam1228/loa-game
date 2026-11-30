@@ -21,12 +21,14 @@ jobs:
     if: startsWith(github.event.issue.title, 'loa|')
     steps:
     - name: Set env vars
+      env:
+        ISSUE_TITLE_TEXT: ${{ github.event.issue.title }}
       run: |
         echo "REPOSITORY=${{ github.repository }}" >> $GITHUB_ENV
         echo "EVENT_ISSUE_NUMBER=${{ github.event.issue.number }}" >> $GITHUB_ENV
         echo "EVENT_USER_LOGIN=${{ github.event.issue.user.login }}" >> $GITHUB_ENV
-        echo "ISSUE_TITLE=${{ github.event.issue.title }}" >> $GITHUB_ENV
-        GAME_NUM=$(echo "${{ github.event.issue.title }}" | cut -d'|' -f4 || echo "1")
+        echo "ISSUE_TITLE=$ISSUE_TITLE_TEXT" >> $GITHUB_ENV
+        GAME_NUM=$(printf '%s' "$ISSUE_TITLE_TEXT" | cut -d'|' -f4 || echo "1")
         echo "GAME_NUM=${GAME_NUM}" >> $GITHUB_ENV
 
     - name: Checkout repository
